@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'BSIT Freshman @ TUP Manila.',
     'Software Engineering Enthusiast.',
     'Curious Algorithmic Problem Solver.',
-    'GDGoC TUP Manila Enthusiast.',
+    'GDGoC TUP Manila Member.',
     'Tactical Game & Systems Programmer.'
   ];
   let roleIndex = 0;
@@ -63,28 +63,103 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =========================================================================
-  // 3. 3D TILT EFFECT ON CARDS
+  // 3. 3D TILT EFFECT ON PROJECT CARDS
   // =========================================================================
-  const tiltCards = document.querySelectorAll('.tilt-card, .profile-glass-card');
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = ((y - centerY) / centerY) * -10;
-      const rotateY = ((x - centerX) / centerX) * 10;
+  const canHoverTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  if (canHoverTilt) {
+    const tiltCards = document.querySelectorAll('.tilt-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+  }
+
+
+  // =========================================================================
+  // 3B. INTERACTIVE 3D DEVELOPER ID CARD WITH LANYARD
+  // =========================================================================
+  const idCardToggle = document.getElementById('idCardToggle');
+  const idCardInner = document.getElementById('idCardInner');
+  const idLanyardRig = document.getElementById('idLanyardRig');
+
+  if (idCardToggle && idCardInner) {
+    const setCardFlipped = (flipped) => {
+      idCardInner.classList.toggle('is-flipped', flipped);
+      idCardToggle.classList.toggle('is-flipped', flipped);
+      idCardToggle.setAttribute('aria-pressed', String(flipped));
+      idCardToggle.setAttribute(
+        'aria-label',
+        flipped
+          ? 'Showing career interests on the back of Braxten Orline P. Urdelas developer ID card. Click or press Enter to flip back to the front.'
+          : 'Interactive developer ID card for Braxten Orline P. Urdelas. Click or press Enter to flip and view career interests.'
+      );
+      if (idLanyardRig) {
+        idLanyardRig.style.setProperty('--rig-rx', '0deg');
+        idLanyardRig.style.setProperty('--rig-ry', '0deg');
+      }
+    };
+
+    const toggleCardFlip = () => {
+      const nextState = !idCardInner.classList.contains('is-flipped');
+      setCardFlipped(nextState);
+    };
+
+    idCardToggle.addEventListener('click', toggleCardFlip);
+
+    idCardToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCardFlip();
+      }
     });
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-    });
-  });
+    // Subtle suspended-rig parallax tilt & specular sheen on desktop fine-pointer devices
+    if (canHoverTilt && idLanyardRig) {
+      let rafId = null;
+
+      idCardToggle.addEventListener('mousemove', (e) => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const rect = idCardToggle.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+
+          const rotateY = (px - 0.5) * 11;
+          const rotateX = (0.5 - py) * 9;
+
+          idLanyardRig.style.setProperty('--rig-rx', `${rotateX.toFixed(2)}deg`);
+          idLanyardRig.style.setProperty('--rig-ry', `${rotateY.toFixed(2)}deg`);
+          idCardToggle.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+          idCardToggle.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+        });
+      }, { passive: true });
+
+      idCardToggle.addEventListener('mouseleave', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        idLanyardRig.style.setProperty('--rig-rx', '0deg');
+        idLanyardRig.style.setProperty('--rig-ry', '0deg');
+        idCardToggle.style.setProperty('--sheen-x', '50%');
+        idCardToggle.style.setProperty('--sheen-y', '20%');
+      });
+    }
+  }
 
 
   // =========================================================================

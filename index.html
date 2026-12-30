@@ -135,47 +135,197 @@
           </div>
         </div>
 
-        <!-- Right Profile Visual with 3D Tilt & Glass Aura -->
+        <!-- Right Profile Visual: Interactive 3D Developer ID Card with Lanyard -->
         <div class="hero-visual animate-fade-in-up delay-2">
-          <div class="profile-card-wrapper" id="profileCardWrapper">
-            <div class="profile-glass-card glass-card">
-              
-              <!-- Cyber holographic corner accents -->
-              <div class="cyber-corner top-left"></div>
-              <div class="cyber-corner top-right"></div>
-              <div class="cyber-corner bottom-left"></div>
-              <div class="cyber-corner bottom-right"></div>
+          <div class="id-badge-stage" id="idBadgeStage">
 
-              <div class="profile-image-container">
-                <img src="assets/profile.jpg" alt="Braxten Orline P. Urdelas" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'">
-                <div class="profile-overlay-glow"></div>
-              </div>
+            <!-- Lanyard & Hanging Card Rig (stays fixed while card rotates under clasp) -->
+            <div class="id-lanyard-rig" id="idLanyardRig">
 
-              <div class="profile-card-info">
-                <h3 class="profile-name">Braxten Orline Urdelas</h3>
-                <p class="profile-role"><i class="fa-solid fa-building-columns"></i> TUP Manila • BSIT Freshman</p>
-                <div class="profile-tags">
-                  <span class="badge-mini"><i class="fa-solid fa-code"></i> C / C++ / Python</span>
-                  <span class="badge-mini"><i class="fa-brands fa-js"></i> JS / Web</span>
-                  <span class="badge-mini"><i class="fa-brands fa-google"></i> GDGoC TUP Manila Member</span>
+              <!-- Futuristic Woven ID Lace / Lanyard Straps -->
+              <div class="lanyard-straps" aria-hidden="true">
+                <div class="lanyard-strap strap-left">
+                  <span class="strap-print">BRAX1000 // DEV PASS</span>
+                </div>
+                <div class="lanyard-strap strap-right">
+                  <span class="strap-print">TUP MANILA // BSIT</span>
                 </div>
               </div>
 
-              <!-- Floating Floating Mini Badges -->
+              <!-- Brushed Metal Clasp Hardware -->
+              <div class="lanyard-hardware" aria-hidden="true">
+                <div class="lanyard-collar"></div>
+                <div class="lanyard-ring"></div>
+                <div class="lanyard-swivel"></div>
+                <div class="lanyard-clasp">
+                  <span class="clasp-ridge"></span>
+                </div>
+              </div>
+
+              <!-- 3D Flip Card Interactive Surface -->
+              <div
+                class="id-card-scene"
+                id="idCardToggle"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Interactive developer ID card for Braxten Orline P. Urdelas. Click or press Enter to flip and view career interests."
+              >
+                <div class="id-card-inner" id="idCardInner">
+
+                  <!-- FRONT FACE -->
+                  <div class="id-card-face id-card-front">
+                    <div class="id-card-sheen" aria-hidden="true"></div>
+                    <div class="id-slot-cutout" aria-hidden="true"></div>
+
+                    <!-- Cyber corner brackets -->
+                    <div class="cyber-corner top-left" aria-hidden="true"></div>
+                    <div class="cyber-corner top-right" aria-hidden="true"></div>
+                    <div class="cyber-corner bottom-left" aria-hidden="true"></div>
+                    <div class="cyber-corner bottom-right" aria-hidden="true"></div>
+
+                    <!-- Top ID Header -->
+                    <div class="id-card-header">
+                      <div class="id-brand-group">
+                        <img src="assets/tup-logo.png" alt="TUP Manila seal" class="id-uni-logo">
+                        <div class="id-brand-text">
+                          <span class="id-org-name">TUP MANILA</span>
+                          <span class="id-org-sub">DEV // CREDENTIAL</span>
+                        </div>
+                      </div>
+                      <div class="id-emv-chip" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                    </div>
+
+                    <!-- Prominent Profile Portrait -->
+                    <div class="id-photo-frame">
+                      <img
+                        src="assets/profile.jpg"
+                        alt="Braxten Orline P. Urdelas"
+                        class="id-photo-img"
+                        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'"
+                      >
+                      <div class="id-photo-vignette" aria-hidden="true"></div>
+                      <span class="id-status-chip">
+                        <span class="id-live-dot" aria-hidden="true"></span>
+                        BSIT &bull; 2026
+                      </span>
+                    </div>
+
+                    <!-- Identity Metadata -->
+                    <div class="id-identity">
+                      <h3 class="id-name">Braxten Orline Urdelas</h3>
+                      <p class="id-role">BSIT Freshman &bull; Aspiring Developer</p>
+                      <div class="id-tag-row">
+                        <span class="id-tag">C / C++</span>
+                        <span class="id-tag">Python</span>
+                        <span class="id-tag">JS / Web</span>
+                        <span class="id-tag">GDGoC</span>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Verification Strip -->
+                    <div class="id-card-footer">
+                      <div class="id-barcode" aria-hidden="true"></div>
+                      <div class="id-footer-meta">
+                        <span class="id-code">ID &middot; 2026-1000</span>
+                        <span class="id-flip-hint">
+                          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                          <span>Click to flip</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK FACE -->
+                  <div class="id-card-face id-card-back">
+                    <div class="id-card-sheen" aria-hidden="true"></div>
+                    <div class="id-slot-cutout" aria-hidden="true"></div>
+
+                    <!-- Cyber corner brackets -->
+                    <div class="cyber-corner top-left" aria-hidden="true"></div>
+                    <div class="cyber-corner top-right" aria-hidden="true"></div>
+                    <div class="cyber-corner bottom-left" aria-hidden="true"></div>
+                    <div class="cyber-corner bottom-right" aria-hidden="true"></div>
+
+                    <!-- Magnetic-style Tech Band -->
+                    <div class="id-mag-strip" aria-hidden="true">
+                      <span>// CAREER PROFILE &bull; ASPIRATIONS</span>
+                    </div>
+
+                    <!-- Back Heading -->
+                    <div class="id-back-header">
+                      <span class="id-back-kicker">FOCUS AREAS</span>
+                      <h3 class="id-back-title">Interests &amp; Aspirations</h3>
+                      <p class="id-back-subtitle">Core domains I am pursuing as a software developer.</p>
+                    </div>
+
+                    <!-- 4 Required Career Interests -->
+                    <ul class="id-interests-list">
+                      <li class="id-interest-item">
+                        <span class="id-interest-icon" aria-hidden="true">
+                          <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                        <div class="id-interest-copy">
+                          <span class="id-interest-name">Full-Stack Development</span>
+                          <span class="id-interest-desc">Frontend UX, APIs &amp; databases</span>
+                        </div>
+                      </li>
+                      <li class="id-interest-item">
+                        <span class="id-interest-icon" aria-hidden="true">
+                          <i class="fa-solid fa-brain"></i>
+                        </span>
+                        <div class="id-interest-copy">
+                          <span class="id-interest-name">AI / Machine Learning</span>
+                          <span class="id-interest-desc">Intelligent tools &amp; applied models</span>
+                        </div>
+                      </li>
+                      <li class="id-interest-item">
+                        <span class="id-interest-icon" aria-hidden="true">
+                          <i class="fa-solid fa-compass-drafting"></i>
+                        </span>
+                        <div class="id-interest-copy">
+                          <span class="id-interest-name">UI / UX Design</span>
+                          <span class="id-interest-desc">Clean, intuitive digital experiences</span>
+                        </div>
+                      </li>
+                      <li class="id-interest-item">
+                        <span class="id-interest-icon" aria-hidden="true">
+                          <i class="fa-solid fa-cloud"></i>
+                        </span>
+                        <div class="id-interest-copy">
+                          <span class="id-interest-name">Cloud &amp; Software Engineering</span>
+                          <span class="id-interest-desc">Scalable systems &amp; architecture</span>
+                        </div>
+                      </li>
+                    </ul>
+
+                    <!-- Signature & Return Strip -->
+                    <div class="id-back-footer">
+                      <div class="id-signature-block">
+                        <span class="id-signature">B. Urdelas</span>
+                        <span class="id-signature-label">HOLDER &bull; TUP-M &bull; GDGoC</span>
+                      </div>
+                      <span class="id-flip-hint">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Flip back</span>
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Single Responsive Pair of Stat Badges (floating on wide desktop, neat row below on tablet/mobile) -->
+            <div class="id-stats-layer">
               <div class="floating-stat-badge stat-top glass-card">
                 <div class="stat-icon"><i class="fa-solid fa-medal"></i></div>
                 <div class="stat-meta">
                   <span class="stat-num">Top 35th</span>
                   <span class="stat-desc">STEM Graduate</span>
-                </div>
-              </div>
-
-              <!-- Floating TUP Manila Badge with Slide-In Animation -->
-              <div class="floating-university-badge glass-card animate-slide-in-right">
-                <img src="assets/tup-logo.png" alt="TUP Manila Logo" class="tup-mini-logo">
-                <div class="tup-mini-meta">
-                  <span class="tup-mini-name">TUP Manila</span>
-                  <span class="tup-mini-sub">BSIT Freshman • 1901</span>
                 </div>
               </div>
 
@@ -186,8 +336,8 @@
                   <span class="stat-desc">GitHub Projects</span>
                 </div>
               </div>
-
             </div>
+
           </div>
         </div>
 
@@ -878,7 +1028,7 @@
           
           <!-- Timeline Column -->
           <div class="timeline-column">
-            <h3 class="column-heading"><i class="fa-solid fa-graduation-cap"></i> Education Timeline</h3>
+            <h3 class="column-heading"><i class="fa-solid fa-graduation-cap"></i> Education &amp; Experience</h3>
             
             <div class="timeline-container">
               
@@ -904,6 +1054,27 @@
                     <span class="mini-tag">BSIT Freshman</span>
                     <span class="mini-tag">TUP Manila</span>
                     <span class="mini-tag">GDGoC TUP Manila Member</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Experience Item: ValAce Medical Hospital Internship -->
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-card">
+                  <span class="timeline-period">Oct 2025 - Feb 2026 • 5 months</span>
+                  <h4 class="timeline-degree">Information Technology Support Intern</h4>
+                  <p class="timeline-institution">
+                    <i class="fa-solid fa-hospital"></i> ValAce Medical Hospital &bull; Valenzuela, NCR (On-site)
+                  </p>
+                  <p class="timeline-desc">
+                    Assisted the IT desk and hospital departments with hardware troubleshooting, workstation setup,
+                    and day-to-day computer handling and technical support.
+                  </p>
+                  <div class="timeline-highlights">
+                    <span class="mini-tag">Internship</span>
+                    <span class="mini-tag">IT Hardware Support</span>
+                    <span class="mini-tag">IT Service Management</span>
                   </div>
                 </div>
               </div>
